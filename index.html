@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Profissional de Pesca</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* HEADER */
+header {
+    background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+header h1 {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    background: #1e293b;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+/* SEÇÕES */
+section {
+    padding: 40px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* CALENDÁRIO */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day {
+    background: #334155;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.good {
+    background: #16a34a !important;
+}
+
+.bad {
+    background: #dc2626 !important;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎣 Guia Profissional de Pesca</h1>
+</header>
+
+<nav>
+    <a href="#equipamentos">Equipamentos</a>
+    <a href="#tecnicas">Técnicas</a>
+    <a href="#calendario">Calendário</a>
+</nav>
+
+<section id="equipamentos">
+    <h2>Equipamentos de Pesca</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77">
+            <h3>Varas de Pesca</h3>
+            <p>Escolha varas adequadas ao tipo de peixe e ambiente.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582456891922-9a5e0d0b0f7a">
+            <h3>Carretilhas</h3>
+            <p>Essenciais para controle e precisão na captura.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1616627987985-2c2d2a6b8a0d">
+            <h3>Iscas</h3>
+            <p>Iscas naturais e artificiais aumentam o sucesso na pesca.</p>
+        </div>
+    </div>
+</section>
+
+<section id="tecnicas">
+    <h2>Técnicas de Pesca</h2>
+
+    <div class="card">
+        <h3>🎯 Pesca de fundo</h3>
+        <p>Ideal para peixes que vivem próximos ao leito do rio ou mar.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎣 Arremesso leve</h3>
+        <p>Usado para capturar peixes menores em águas rasas.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌊 Pesca com movimento</h3>
+        <p>Simula presas vivas com iscas artificiais em movimento.</p>
+    </div>
+</section>
+
+<section id="calendario">
+    <h2>📅 Calendário de Pesca</h2>
+    <p>Clique nos dias para ver a previsão de pesca.</p>
+
+    <div class="calendar" id="calendar"></div>
+</section>
+
+<footer>
+    <p>© 2026 Guia de Pesca Profissional</p>
+</footer>
+
+<script>
+// CRIA CALENDÁRIO SIMPLES (30 dias)
+const calendar = document.getElementById("calendar");
+
+for (let i = 1; i <= 30; i++) {
+    const day = document.createElement("div");
+    day.classList.add("day");
+    day.textContent = i;
+
+    // lógica simples de "melhor dia de pesca"
+    if (i % 5 === 0 || i % 7 === 0) {
+        day.classList.add("good");
+    } else {
+        day.classList.add("bad");
+    }
+
+    day.onclick = () => {
+        alert(
+            "Dia " + i + 
+            (day.classList.contains("good")
+                ? ": 🎣 ÓTIMO para pesca!"
+                : ": ⚠️ Condições ruins para pesca.")
+        );
+    };
+
+    calendar.appendChild(day);
+}
+</script>
+
+</body>
+</html>
